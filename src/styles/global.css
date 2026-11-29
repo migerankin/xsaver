@@ -1,0 +1,293 @@
+:root {
+  --x-bg: #000000;
+  --x-bg-elevated: #16181c;
+  --x-bg-input: #202327;
+  --x-border: #2f3336;
+  --x-text: #e7e9ea;
+  --x-text-dim: #71767b;
+  --x-blue: #1d9bf0;
+  --x-blue-hover: #1a8cd8;
+  --x-hover: rgba(255, 255, 255, 0.03);
+  --x-danger: #f4212e;
+  --x-warn: #ffd400;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--x-bg);
+  color: var(--x-text);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--x-blue);
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3f45;
+  border-radius: 999px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--x-text);
+  font-size: 14px;
+  line-height: 1;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--x-text);
+  color: #0f1419;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: #d7dbdc;
+}
+
+.btn--outline {
+  border-color: var(--x-border);
+  color: var(--x-text);
+}
+
+.btn--outline:hover:not(:disabled) {
+  background: var(--x-hover);
+}
+
+.btn--danger {
+  background: var(--x-danger);
+  color: #fff;
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: #dc1a25;
+}
+
+.btn--ghost {
+  color: var(--x-text);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--x-hover);
+}
+
+.btn--small {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--x-border);
+  border-radius: 8px;
+  background: var(--x-bg);
+  color: var(--x-text);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--x-blue);
+  box-shadow: 0 0 0 1px var(--x-blue);
+}
+
+.textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--x-text);
+}
+
+.field-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--x-text-dim);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 64px 16px 24px;
+  background: rgba(91, 112, 131, 0.4);
+  overflow-y: auto;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 16px;
+  background: var(--x-bg);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--x-border);
+}
+
+.dialog__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--x-border);
+}
+
+.dialog__title {
+  flex: 1;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dialog__body {
+  padding: 16px;
+}
+
+.dialog__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--x-border);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--x-text);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.icon-btn:hover {
+  background: var(--x-hover);
+}
+
+.dim {
+  color: var(--x-text-dim);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* 弹窗进出动画 */
+.dialog-enter-active,
+.dialog-leave-active {
+  transition: opacity 0.18s ease;
+}
+
+.dialog-enter-active .dialog,
+.dialog-leave-active .dialog {
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.22s ease;
+}
+
+.dialog-enter-from,
+.dialog-leave-to {
+  opacity: 0;
+}
+
+.dialog-enter-from .dialog,
+.dialog-leave-to .dialog {
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+}
+
+/* 图片灯箱进出动画 */
+.lightbox-enter-active,
+.lightbox-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.lightbox-enter-active .lightbox__img,
+.lightbox-leave-active .lightbox__img {
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.lightbox-enter-from,
+.lightbox-leave-to {
+  opacity: 0;
+}
+
+.lightbox-enter-from .lightbox__img,
+.lightbox-leave-to .lightbox__img {
+  transform: scale(0.94);
+}
+
+.post--flash {
+  animation: post-flash 1.4s ease;
+}
+
+@keyframes post-flash {
+  0%,
+  100% {
+    background: transparent;
+  }
+  20% {
+    background: rgba(29, 155, 240, 0.14);
+  }
+}
+
+@media (hover: none) {
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
